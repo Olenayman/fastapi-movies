@@ -1,0 +1,82 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 1. Sign Up
+POST {{baseUrl}}/auth/signup
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "testpass123"
+}
+
+### 2. Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "testpass123"
+}
+
+### 3. Create Movie (with token from login response)
+POST {{baseUrl}}/movies
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJ0ZXN0dXNlciIsImV4cCI6MTc2NTEzOTMwN30.Qvz9na9xEAsTGuj5vUmOkGlCte4i1bjW51l8irqQrE8
+Content-Type: application/json
+
+{
+  "title": "Inception",
+  "director": "Christopher Nolan",
+  "year": 2010
+}
+
+### 4. Get All Movies (public, no auth)
+GET {{baseUrl}}/movies
+
+### 5. Get Movie by ID (requires token)
+GET {{baseUrl}}/movies/692b330818373b787b7b77b5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJ0ZXN0dXNlciIsImV4cCI6MTc2NTEzOTMwN30.Qvz9na9xEAsTGuj5vUmOkGlCte4i1bjW51l8irqQrE8
+
+### 6. Update Movie (requires token)
+PATCH {{baseUrl}}/movies/692b330818373b787b7b77b5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJ0ZXN0dXNlciIsImV4cCI6MTc2NTEzOTMwN30.Qvz9na9xEAsTGuj5vUmOkGlCte4i1bjW51l8irqQrE8
+Content-Type: application/json
+
+{
+  "year": 2011
+}
+
+### 7. Delete Movie (requires token)
+DELETE {{baseUrl}}/movies/692b330818373b787b7b77b5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJ0ZXN0dXNlciIsImV4cCI6MTc2NTEzOTMwN30.Qvz9na9xEAsTGuj5vUmOkGlCte4i1bjW51l8irqQrE8
+
+### 8. Test Invalid Token (should fail)
+POST {{baseUrl}}/movies
+Authorization: Bearer invalid123
+Content-Type: application/json
+
+{
+  "title": "Test",
+  "director": "Test",
+  "year": 2024
+}
+
+### 9. Test Missing Required Field (validation)
+POST {{baseUrl}}/movies
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJ0ZXN0dXNlciIsImV4cCI6MTc2NTEzOTMwN30.Qvz9na9xEAsTGuj5vUmOkGlCte4i1bjW51l8irqQrE8
+Content-Type: application/json
+
+{
+  "director": "Test",
+  "year": 2024
+}
+
+### 10. Test Invalid Year (validation)
+POST {{baseUrl}}/movies
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJ0ZXN0dXNlciIsImV4cCI6MTc2NTEzOTMwN30.Qvz9na9xEAsTGuj5vUmOkGlCte4i1bjW51l8irqQrE8
+Content-Type: application/json
+
+{
+  "title": "Test",
+  "director": "Test",
+  "year": 2030
+}
