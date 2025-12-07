@@ -8,10 +8,9 @@ app = FastAPI(
     description="FastAPI with MongoDB and JWT authentication"
 )
 
-# Add logging middleware
+
 app.middleware("http")(log_requests)
 
-# Register routers
 app.include_router(auth.router)
 app.include_router(movies.router)
 
@@ -19,7 +18,7 @@ app.include_router(movies.router)
 def read_root():
     return {"message": "Welcome to the Movie Management API (FastAPI) - JWT Auth enabled"}
 
-# Custom OpenAPI with Bearer security applied to protected endpoints
+
 def custom_openapi():
     if app.openapi_schema:
         return app.openapi_schema
@@ -31,7 +30,7 @@ def custom_openapi():
         routes=app.routes,
     )
     
-    # Define Bearer token security scheme
+    
     openapi_schema["components"]["securitySchemes"] = {
         "bearerAuth": {
             "type": "http",
@@ -41,7 +40,6 @@ def custom_openapi():
         }
     }
     
-    # Apply security to protected endpoints (/movies POST, PATCH, DELETE, GET {id})
     protected_paths = {
         "/movies/": ["post"],  # POST /movies
         "/movies/{id}": ["get", "patch", "delete"]  # GET, PATCH, DELETE /movies/{id}
